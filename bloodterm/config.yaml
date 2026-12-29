@@ -1,0 +1,40 @@
+name: bloodterm
+version: "0.4.0"
+slug: bloodterm
+description: A terminal in Home Assistant's sidebar, made for phones
+url: https://github.com/luiscleto/homeassistant-bloodterm
+image: ghcr.io/luiscleto/homeassistant-bloodterm
+arch:
+  - aarch64
+  - amd64
+# Older ones told everybody where the terminal is.
+homeassistant: 2026.12.0
+init: false
+startup: services
+ingress: true
+panel_icon: mdi:console
+panel_title: Terminal
+panel_admin: true
+# For the ha command: Home Assistant, the other apps, backups and the system.
+hassio_api: true
+hassio_role: manager
+map:
+  - homeassistant_config:rw
+  - all_app_configs:rw
+  - local_apps:rw
+  - backup:rw
+  - ssl:rw
+  - share:rw
+  - media:rw
+options:
+  font_size: 15
+  tmux: false
+  packages: []
+  init_commands: []
+schema:
+  font_size: int(8,32)
+  tmux: bool
+  packages:
+    - match(^[a-zA-Z0-9][a-zA-Z0-9._+-]*$)
+  init_commands:
+    - str

@@ -1,0 +1,13 @@
+:root { color-scheme: dark; --base: #0a0909; --ink: #e6e3dd; --accent: #dc1f3a; }
+html, body { margin: 0; height: 100%; overflow: hidden; background: var(--base); color: var(--ink); font: 16px "Open Mono", ui-monospace, monospace; }
+main { position: relative; display: flex; flex-direction: column; box-sizing: border-box; height: 100dvh; padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left); }
+#term { flex: 1; min-height: 0; }
+main > button, nav button { font: inherit; color: var(--ink); background: var(--base); border: 1px solid; min-height: 44px; }
+nav { display: flex; }
+nav button { flex: 1; min-width: 0; padding: 0; border: 0; font-size: 15px; touch-action: manipulation; }
+nav button:active, nav button[aria-pressed=true] { color: #fff; background: var(--accent); }
+@media (hover: hover) and (pointer: fine) { nav { display: none; } }
+/* Over the text, so that the terminal's size stays. */
+#note { position: absolute; top: 8px; right: 16px; margin: 0; font-size: 13px; background: var(--base); pointer-events: none; }
+#again { position: absolute; top: 36px; right: 16px; padding: 0 16px; border-radius: 8px; }
+[hidden] { display: none; }

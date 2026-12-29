@@ -1,0 +1,6 @@
+include "/usr/share/nano/*.nanorc"
+# Swipes scroll, a tap puts the cursor there, and the keys at the bottom can be tapped.
+set mouse
+set tabsize 2
+set tabstospaces
+set autoindent

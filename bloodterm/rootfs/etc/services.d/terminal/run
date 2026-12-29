@@ -1,0 +1,5 @@
+#!/usr/bin/with-contenv bashio
+# shellcheck shell=bash
+cd /homeassistant || bashio::exit.nok "There is no /homeassistant"
+FONT_SIZE="$(bashio::config 'font_size')" TMUX_WINDOWS="$(bashio::config 'tmux')" HOME=/root \
+    exec node /usr/share/bloodterm/server.js

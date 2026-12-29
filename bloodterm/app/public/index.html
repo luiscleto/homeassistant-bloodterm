@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
+<title>Terminal</title>
+<link rel="stylesheet" href="{files}/bloodterm/fonts.css">
+<link rel="stylesheet" href="{files}/bloodterm/terminal.css">
+<link rel="stylesheet" href="{files}/page.css">
+<main data-font-size="{fontSize}" data-tmux="{tmux}" data-key="{key}">
+  <div id="term"></div>
+  <p id="note" role="status">Connecting…</p>
+  <button id="again" hidden>New shell</button>
+  <nav aria-label="Keys">
+    <button data-key="Escape">esc</button><button data-key="Tab">tab</button><button data-key="Tab" data-held="1" aria-label="Shift and Tab">⇧tab</button><button id="ctrl" aria-pressed="false">ctrl</button>
+    <button data-key="ArrowLeft" aria-label="Left">←</button><button data-key="ArrowDown" aria-label="Down">↓</button><button data-key="ArrowUp" aria-label="Up">↑</button><button data-key="ArrowRight" aria-label="Right">→</button>
+  </nav>
+</main>
+<script type="module" src="{files}/page.js"></script>

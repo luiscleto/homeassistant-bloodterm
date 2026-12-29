@@ -1,0 +1,47 @@
+# Builds the app for both kinds of processor when a version is tagged, such as v0.4.0, so that nobody has to
+# compile it on a Raspberry Pi.
+name: Release
+on:
+  push:
+    tags: ['v*']
+permissions: {}
+env:
+  IMAGE: ghcr.io/luiscleto/homeassistant-bloodterm
+jobs:
+  build:
+    strategy:
+      matrix:
+        include:
+          - { arch: amd64, ha: amd64, runner: ubuntu-24.04 }
+          - { arch: arm64, ha: aarch64, runner: ubuntu-24.04-arm }
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 20
+    permissions: { contents: read, packages: write }
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with: { persist-credentials: false }
+      - name: The tag is the app's version, and a new one
+        env: { TOKEN: '${{ secrets.GITHUB_TOKEN }}' }
+        run: |
+          docker login ghcr.io -u "$GITHUB_ACTOR" --password-stdin <<< "$TOKEN"
+          said="$(docker manifest inspect "$IMAGE:${GITHUB_REF_NAME#v}" 2>&1)" && { echo "This version is out already"; exit 1; }
+          grep -qiE "no such manifest|manifest unknown|name unknown" <<< "$said" || { echo "$said"; exit 1; }
+          grep -qx "version: \"${GITHUB_REF_NAME#v}\"" bloodterm/config.yaml
+      - name: Build and push
+        env: { ARCH: '${{ matrix.arch }}', HA_ARCH: '${{ matrix.ha }}' }
+        run: |
+          version="${GITHUB_REF_NAME#v}"
+          docker build -t "$IMAGE:$version-$ARCH" --label io.hass.type=app --label "io.hass.arch=$HA_ARCH" --label "io.hass.version=$version" bloodterm
+          docker push "$IMAGE:$version-$ARCH"
+  together:
+    needs: build
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    permissions: { packages: write }
+    steps:
+      - name: One name for both
+        env: { TOKEN: '${{ secrets.GITHUB_TOKEN }}' }
+        run: |
+          version="${GITHUB_REF_NAME#v}"
+          docker login ghcr.io -u "$GITHUB_ACTOR" --password-stdin <<< "$TOKEN"
+          docker buildx imagetools create -t "$IMAGE:$version" -t "$IMAGE:latest" "$IMAGE:$version-amd64" "$IMAGE:$version-arm64"

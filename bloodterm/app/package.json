@@ -1,0 +1,12 @@
+{
+  "name": "homeassistant-bloodterm",
+  "private": true,
+  "type": "module",
+  "license": "MIT",
+  "dependencies": {
+    "bloodterm": "0.7.1",
+    "node-pty": "1.1.0",
+    "ws": "^8.18.0"
+  },
+  "allowScripts": { "node-pty@1.1.0": true }
+}

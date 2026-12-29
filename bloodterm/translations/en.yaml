@@ -1,0 +1,13 @@
+configuration:
+  font_size:
+    name: Font size
+    description: Default text size when the terminal opens (8–32). On a phone, you can pinch to change it temporarily.
+  tmux:
+    name: tmux
+    description: Start in tmux, for multiple terminal windows and split screens. Even without tmux, your session stays running while you are away, and scrolling is smoother.
+  packages:
+    name: Packages
+    description: Extra Alpine Linux packages to install each time the app starts (for example, python3).
+  init_commands:
+    name: Startup commands
+    description: Commands to run as root each time the app starts, before the terminal is ready. Put & after one that keeps running.

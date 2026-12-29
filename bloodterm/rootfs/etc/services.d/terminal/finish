@@ -1,0 +1,8 @@
+#!/usr/bin/env bashio
+# shellcheck shell=bash
+# If it fails, the app stops, with a code that tells Home Assistant that it wasn't asked to.
+if [[ "$1" -ne 0 ]] && [[ "$1" -ne 256 ]]; then
+    bashio::log.warning "Stopping the app"
+    echo "$1" > /run/s6-linux-init-container-results/exitcode
+    exec /run/s6/basedir/bin/halt
+fi
