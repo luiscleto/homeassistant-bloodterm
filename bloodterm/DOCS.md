@@ -58,6 +58,10 @@ These are kept across restarts and updates: your command history, `~/.ssh`, `~/.
 
 Restart the app after changing any setting.
 
+## Updating
+
+New versions appear in **Settings > System > Updates**. If this is your first app and it says an update is available but shows no **Update** button, restart Home Assistant once. From then on the button is there.
+
 ## What it can reach
 
 You open this terminal only through Home Assistant, and only administrators can access it. It does not open any ports on your network. Other apps are kept out by their network address, but any app with a web page that you open in Home Assistant runs with your browser access and can use this terminal too. This is true for every app with a web page in Home Assistant, so install only apps you trust.
