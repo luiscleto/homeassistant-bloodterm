@@ -4,7 +4,7 @@
   "type": "module",
   "license": "MIT",
   "dependencies": {
-    "bloodterm": "0.7.1",
+    "bloodterm": "0.7.2",
     "node-pty": "1.1.0",
     "ws": "^8.18.0"
   },
