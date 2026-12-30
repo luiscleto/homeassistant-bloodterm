@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.4.2
+
+- bloodterm 0.7.3: programs that ask for the mouse in pixels now get the right place, not the top left corner.
+
 ## 0.4.1
 
 - bloodterm 0.7.2: tapping a web address with a very long server name shows the end of the name, which says whose server it is.
