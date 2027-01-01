@@ -1,5 +1,5 @@
 name: bloodterm
-version: "0.4.2"
+version: "0.4.3"
 slug: bloodterm
 description: A terminal in Home Assistant's sidebar, made for phones
 url: https://github.com/luiscleto/homeassistant-bloodterm

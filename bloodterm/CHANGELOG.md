@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.4.3
+
+- bloodterm 0.7.4: a slightly smaller page to load.
+
 ## 0.4.2
 
 - bloodterm 0.7.3: programs that ask for the mouse in pixels now get the right place, not the top left corner.
